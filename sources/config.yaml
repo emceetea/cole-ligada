@@ -1,0 +1,7 @@
+sources:
+  - ColeLigada-Regular.ufoz
+  - ColeLigada-Bold.ufoz
+familyName: Cole Ligada
+buildVariable: false
+buildOTF: false
+buildWebfont: false

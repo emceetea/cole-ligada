@@ -1,0 +1,2 @@
+# This is the official list of project authors for copyright purposes.
+Santiago Expósito Jiménez
