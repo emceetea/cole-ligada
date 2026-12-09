@@ -1,0 +1,17 @@
+name: FontBakery
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: fontbakery check-googlefonts --html fontbakery-report.html --ghmarkdown fontbakery-report.md fonts/ttf/*.ttf || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fontbakery-report
+          path: fontbakery-report.*
+      - run: cat fontbakery-report.md >> $GITHUB_STEP_SUMMARY
